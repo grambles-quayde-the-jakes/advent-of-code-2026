@@ -10,7 +10,7 @@ for id in ids:
 
     id_counts[id] += 1
 
-top_ids = sorted(id_counts.items(), key=lambda item: item[1], reverse=True)[:3]
+top_ids = sorted(id_counts.items(), key=lambda item: item[1])[:3]
 
 accumulator = 1
 for id, _ in top_ids:
