@@ -36,7 +36,20 @@ class RobotTrack:
         return odometer
 
 
-robot_track = RobotTrack(WORKSHOP_WAYPOINTS)
+def main():
+    robot_track = RobotTrack(WORKSHOP_WAYPOINTS)
 
-traveled = robot_track.advance_to_next("o")
-print(f"traveled to {robot_track.current_node.value} with distance {traveled}")
+    with open("inputs.txt", "r") as program_file:
+        program = program_file.read()
+
+    accumulated_odometer = 0
+    for waypoint in program:
+        traveled = robot_track.advance_to_next(waypoint)
+        print(f"Traveled distance of: {traveled} to next waypoint: {waypoint}")
+        accumulated_odometer += traveled
+
+    print(accumulated_odometer)
+
+
+if __name__ == "__main__":
+    main()
