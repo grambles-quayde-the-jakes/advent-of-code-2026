@@ -35,7 +35,12 @@ def main():
     print(sorted_h_ids[-3]) 
     print("Multiply them together")
     print(sorted_h_ids[-1][0]*sorted_h_ids[-2][0]*sorted_h_ids[-3][0])
-
+    print("Bottom Three")
+    print(sorted_h_ids[0])
+    print(sorted_h_ids[1])
+    print(sorted_h_ids[2]) 
+    print("Multiply them together")
+    print(sorted_h_ids[0][0]*sorted_h_ids[1][0]*sorted_h_ids[2][0])
 
 
     return 0
