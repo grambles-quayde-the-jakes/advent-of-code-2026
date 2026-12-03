@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from collections import Counter
 
 WORKSHOP_WAYPOINTS = "roygbv"
 
@@ -36,11 +37,26 @@ class RobotTrack:
         return odometer
 
 
+def maximize_distance(waypoints: str, program: str):
+    new_program = ""
+    counted_waypoints = Counter(program)
+    print(counted_waypoints)
+
+    for waypoint in waypoints[0:1] + waypoints[::-1][:-1]:
+        total_number_of_waypoint = counted_waypoints.get(waypoint)
+        if total_number_of_waypoint is None:
+            continue
+        new_program += waypoint * total_number_of_waypoint
+
+    return new_program
+
+
 def main():
     robot_track = RobotTrack(WORKSHOP_WAYPOINTS)
 
     with open("inputs.txt", "r") as program_file:
-        program = program_file.read()
+        program_original = program_file.read()
+        program = maximize_distance(WORKSHOP_WAYPOINTS, program_original)
 
     accumulated_odometer = 0
     for waypoint in program:
