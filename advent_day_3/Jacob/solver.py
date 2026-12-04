@@ -1,26 +1,50 @@
-# Ok, time to think this out.
-# I think that if I encouter a hash, the first thing to do is try to find another
-# in the same line. Once I have that, I should grab the distance bewteen them.
-# then I have the coordinates of the upper two corners and the height. I can then
-# check for a hash at (x1, y1 + length) and at (x2, y2 + length). If there are hashes in
-# both places then I have found my square
 TREE_CHAR = "#"
 
 
-def get_char_at_position(field: list[list[str]], x: int, y: int) -> str | None:
+def find_tree_pairs_horizontal(row: str):
+    trees = []
+
+    for i, char in enumerate(row):
+        if char == TREE_CHAR:
+            trees.append(i)
+
+    tree_pairs = []
+    for i, tree_index_one in enumerate(trees):
+        for tree_index_two in trees[i + 1 :]:
+            tree_pairs.append((tree_index_one, tree_index_two))
+
+    return tree_pairs
+
+
+def get_row(pairs: list[tuple[int]], level: int) -> tuple[int] | None:
     try:
-        return field[y][x]
+        return pairs[level]
     except IndexError:
         return None
 
 
-def find_closing_hash(
-    field: list[list[str]], hash_x: int, hash_y: int
-) -> tuple[int, int] | None:
-    remaining_row = field[hash_y][hash_x + 1 :]
+def main():
 
-    for i, char in enumerate(remaining_row):
-        if char == "#":
-            return i, hash_y
+    with open("input.txt", "r") as forest_file:
+        forest = forest_file.readlines()
+        # forest = ["#.#", "...", "#.#"]  # answer is 1
 
-    return None
+    tree_pairs = [find_tree_pairs_horizontal(row) for row in forest]
+
+    squares = 0
+    for y, row in enumerate(tree_pairs):
+        for tree_pair in row:
+            opener, closer = tree_pair
+            distance = closer - opener
+            vertical_row = get_row(tree_pairs, y + distance)
+            if vertical_row is None:
+                continue
+
+            if tree_pair in vertical_row:
+                squares += 1
+
+    print(squares)
+
+
+if __name__ == "__main__":
+    main()
