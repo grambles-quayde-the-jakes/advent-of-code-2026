@@ -35,7 +35,63 @@ def main():
         print(f"found {count} squares of {dimension}x{dimension} dimension")
         accumulator += count
 
-    print(f"found {accumulator} total squares")
+    print(f"axis-aligned search found {accumulator} total squares")
+
+    # Part 2; if axis-aligned squares are a specific case. A general case should allow for rotated squares.
+    # if r, c = row, column; dimension is just delta r and delta c. Squares are found at r + delta r, c + delta c.
+    # For part 1 | delta r = 0 and delta c = dimension, (0, 0), (0, dimension), (dimension, 0), and (dimension, dimension)
+
+    accumulator = 0
+    # this skips all axis-aligned squares
+    #for r in range(1, limit):
+    for r in range(0, limit):
+        # this skips a bunch of squares
+        #for c in range(1, limit):
+        for c in range(1, size - r):
+            count = find_squares(matrix, r, c)
+            print(f"found {count} sqaures of {r}x{c} dimension")
+            accumulator += count
+
+    print(f"generalized search found {accumulator} total squares")
+
+def find_squares(matrix: np.ndarray, delta_r: int, delta_c: int) -> int:
+    # floating points don't work for indexing
+    # rotate = lambda r, c, theta: np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]]) @ [r, c]
+    # simplified where theta = 90 deg and theta = -90 deg
+    rotate_clockwise = lambda r, c: np.array([[0, 1], [-1, 0]]) @ [r, c]
+    rotate_counterclockwise = lambda r, c: np.array([[0, -1], [1, 0]]) @ [r, c]
+
+    box_span = delta_r + delta_c
+    height = len(matrix) - box_span
+    width = len(matrix[0]) - box_span
+
+    # basing the index off of point one doesn't work with diagonals because it's not guaranteed to be the left-most point
+    # I'm getting too deep in the weeds with this. I think I can just treat it like a bounding box
+    r0, c0 = 0, delta_r
+    def transform_matrix(row_offset: int, column_offset: int) -> np.ndarray:
+        row_start = r0 + row_offset
+        column_start = c0 + column_offset
+        return matrix[row_start:row_start + height, column_start:column_start + width]
+
+    p1_row_offset, p1_column_offset = 0, 0
+    point_one = transform_matrix(p1_row_offset, p1_column_offset)
+
+    p2_row_offset, p2_column_offset = delta_r, delta_c
+    point_two = transform_matrix(p2_row_offset, p2_column_offset)
+
+    p3_row_offset, p3_column_offset = rotate_clockwise(delta_r, delta_c)
+    point_three = transform_matrix(p3_row_offset, p3_column_offset)
+
+    # point 4 is just a combination of the offsets of points 2 and 3
+    p4_row_offset = p2_row_offset + p3_row_offset
+    p4_column_offset = p2_column_offset + p3_column_offset
+    point_four = transform_matrix(p4_row_offset, p4_column_offset)
+
+
+    # once all matrices are on top of each other, & will give all matrices of the candidate size
+    squares = point_one & point_two & point_three & point_four
+    count = np.count_nonzero(squares)
+    return int(count)
 
 if __name__ == "__main__":
     main()
