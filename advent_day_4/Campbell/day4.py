@@ -64,8 +64,7 @@ with open(f"{script_dir}/input", 'r') as f:
         damaged_code += ln.rstrip('\n')
 
 instruction_len = max(1, len(set(damaged_code) - {"?"}))
-while instruction_len < len(damaged_code): #On^2 lol
-    # i'm sleepy and tired of thinking
+while instruction_len < len(damaged_code):
     if fits(damaged_code, instruction_len):
         break
     instruction_len += 1
