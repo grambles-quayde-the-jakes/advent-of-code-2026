@@ -31,7 +31,7 @@ def main():
         row_num = 0
         for ln in f:
             row = ln.rstrip("\n")
-            trees.update ([Tree(row_num, i) for i, x in enumerate(row) if x == "#"])
+            trees.update([Tree(row_num, i) for i, x in enumerate(row) if x == "#"])
             row_num += 1
 
     ''' 
