@@ -12,14 +12,30 @@ def main():
         
     all_combos = [combo for r in [1, 2, 3] for combo in product(commands, repeat=r)]
     run_combos(all_combos)
+    run_part_two(commands)
 
-
+def run_part_two(commands):
+    results = {0}
+    pending = [0]
+    
+    while pending:
+        current = pending.pop()
+        for command in commands:
+            value = button(command, current)
+            if value <= 9999 and value not in results:
+                results.add(value)
+                pending.append(value)
+    print(sum(results))
+        
 def run_combos(combos):
     results = {0}
     for combo in combos:
         input = 0
         for button_press in combo:
+            buffer = input
             input = button(button_press, input)
+            if input > 9999:
+                input = buffer
         results.add(input)
     print(sum(results))
 
