@@ -32,6 +32,7 @@ def main():
 
     total = sum(shortest_program(barcode) for barcode in working_list)
     print(total)
+    print(shortest_program("".join(working_list)))
     
     
     
