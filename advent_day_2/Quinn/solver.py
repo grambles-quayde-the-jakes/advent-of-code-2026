@@ -6,11 +6,16 @@ script_dir = Path(__file__).resolve().parent
 input_file = script_dir / "input.txt"
 
 key = ["r", "o", "y", "g", "b", "v"]
+sortkey = key.copy()
+sortkey.append(sortkey.pop(0))
 
 def main():
     
     with open(input_file, "r", encoding="utf-8") as file:
         program = file.read().strip()
+    
+    program = "".join(sorted(program, key=sortkey[::-1].index))  
+    
     moves = 0
     key_pointer = 0
     for char in program:
