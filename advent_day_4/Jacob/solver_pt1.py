@@ -4,7 +4,7 @@
 # function of a min-max algorithm to generate the shortest repeating substring
 # in the cases with illegible codes.
 
-dummy_input = "abcdeabcdeabc"
+dummy_input = "aaaabbaaaabb"
 
 
 def kmp_prefix(input_string: str):
@@ -13,21 +13,26 @@ def kmp_prefix(input_string: str):
     border_length = 0
 
     for ii in range(length)[1:]:
+        print(f"{ii} ; {border_length}")
         if border_length == 0 and input_string[ii] != input_string[0]:
+            output[ii] = 0
             print("base_case")
             continue
 
-        elif input_string[ii] == input_string[border_length]:
+        if input_string[ii] != input_string[border_length] and border_length > 0:
+            border_length = output[border_length - 1]
+            print("fallback_case")
+            continue
+
+        if input_string[ii] == input_string[border_length]:
             border_length += 1
             output[ii] = border_length
             print("matching_case")
-
-        elif input_string[ii] != input_string[border_length] and border_length > 0:
-            border_length = output[border_length - 1]
-            print("non_matching_case")
+            continue
 
     print(output)
     prefix = length - output[length - 1]
+    print(prefix)
     if length % prefix == 0:
         return input_string[0:prefix]
     return None
