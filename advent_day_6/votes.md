@@ -13,6 +13,7 @@ Votes For Grant:
 Votes For Beau: 
 
 Votes For Dave: 
+    - Campbell x2
 
 Votes For Louis: 
 
